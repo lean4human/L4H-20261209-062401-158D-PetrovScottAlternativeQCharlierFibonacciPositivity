@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-062401-158D-PetrovScottAlternativeQCharlierFibonacciPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Show that there exist real parameters $\\rho,q$ for which the displayed sequences are defined for every integer $k\\ge 1$ and form a Fibonacci-positive specialization.\n$$\nx_k=\\frac{q^{k-1}(1+\\rho q^{k-2}+\\rho q^{k-1}-\\rho q^{2k-2})}\n{(1+\\rho q^{2k-3})(1+\\rho q^{2k-1})},\\qquad\ny_k=\\frac{\\rho q^{3k-2}(1-q^k)(1+\\rho q^{k-1})}\n{(1+\\rho q^{2k})(1+\\rho q^{2k-1})^2(1+\\rho q^{2k-2})}.\n$$\nFibonacci positivity means that the biserial clone Schur function satisfies $s_w(x\\mid y)>0$ for every finite word $w$ over $\\{1,2\\}$, including the empty word.",
+          "title": "Petrov and Scott’s Conjecture 6.3 on Fibonacci Positivity of the Alternative q-Charlier Specialization",
+          "value": "A positive specialization from the alternative q-Charlier family gives clone coherent measures on the Young–Fibonacci lattice through the paper’s construction."
+        },
+        "zh": {
+          "statement": "证明存在实参数 $\\rho,q$，使下列数列对每个整数 $k\\ge 1$ 均有定义，并构成 Fibonacci 正的特殊化。\n$$\nx_k=\\frac{q^{k-1}(1+\\rho q^{k-2}+\\rho q^{k-1}-\\rho q^{2k-2})}\n{(1+\\rho q^{2k-3})(1+\\rho q^{2k-1})},\\qquad\ny_k=\\frac{\\rho q^{3k-2}(1-q^k)(1+\\rho q^{k-1})}\n{(1+\\rho q^{2k})(1+\\rho q^{2k-1})^2(1+\\rho q^{2k-2})}.\n$$\nFibonacci 正性指对字母表 $\\{1,2\\}$ 上的每个有限词 $w$（包括空词），双序列克隆 Schur 函数均满足 $s_w(x\\mid y)>0$。",
+          "title": "Petrov 与 Scott 关于备选 q-Charlier 特殊化 Fibonacci 正性的猜想 6.3",
+          "value": "备选 q-Charlier 族中的一个正特殊化可通过论文的构造给出 Young–Fibonacci 格上的克隆相干测度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Leonid Petrov",
+          "Jeanne Scott"
+        ],
+        "locator": "arXiv:2412.21126v2, p. 31, Conjecture 6.3. The determinants and word recursion are on p. 15, Eq. (2.10) and Definition 2.5. Fibonacci positivity is on p. 21, Definition 4.1.",
+        "path": "README.md",
+        "prior_credit": "Leonid Petrov and Jeanne Scott posed Conjecture 6.3. TrureTuring proves its full existential statement with rho = q = 1/4 in D5.S3.Combinatorics.YoungFibonacci.PetrovScottAltQCharlierPositivity.result, at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "aba46db7d722361198603395df5a6a73cd1ed680",
+        "sha256": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac"
+      },
+      "state": "preparing",
+      "target_digest": "7550ee584001e136e6c5f6dca8e5077d3bcd7cd3a63059e57b756d2b477e1ded"
+    }
+  }
 }
