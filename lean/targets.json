@@ -24,6 +24,30 @@
           "value": "备选 q-Charlier 族中的一个正特殊化可通过论文的构造给出 Young–Fibonacci 格上的克隆相干测度。"
         }
       },
+      "review": {
+        "boundary_cases": "At k=1 the formulas use q⁻¹. At n=0 the determinant conventions are A₀=1 and B₀=y₁. The empty word has value one, and a tail of weight zero causes no shift.",
+        "correspondence": {
+          "conclusion": "Every finite word in {1,2}, including the empty word, has strictly positive biserial clone Schur value for those same sequences.",
+          "correspondence": "A zero-based matrix row i stands for row i+1 of the display. The accumulator counts the initial ones and the tail sum gives the paper's shift, so each word is assigned the value in Eq. (2.11).",
+          "definitions": "The p. 31 rational formulas are written over ℝ with integer exponents. The two tridiagonal determinants and the list recursion implement the paper's biserial clone Schur evaluation.",
+          "hypotheses": "A single real pair is required to make both sequences defined at every k≥1. Nonzero q and denominators implement ordinary evaluation of the displayed expressions, including q⁻¹ at k=1.",
+          "reviewer": "site-review-3bh0eCY0ra0ugNpY1LrOBiSuYrMEszPmN6KuzeseGSY",
+          "scope": "The target seeks real witnesses to the full existence question posed in Conjecture 6.3. The proof's real witnesses answer the original existence question and the displayed c,t parametrization is auxiliary.",
+          "source_statement": "Leonid Petrov and Jeanne Scott, arXiv:2412.21126v2, Conjecture 6.3 on p. 31. Eq. (2.10), Remark 2.4 and Definition 2.5 are on p. 15 and Definition 4.1 is on p. 21."
+        },
+        "dependencies": "The target uses Mathlib real arithmetic, integer powers and determinants. The independent proof check compiles the adapter and TrureTuring's fixed result against the frozen Target.lean.",
+        "domains": "Parameters and sequence values are real. Sequence indices are positive integers, exponent arithmetic is in ℤ, and finite lists with letters 1 and 2 represent Fibonacci words.",
+        "evidence": {
+          "audit_sha256": "6ce4baeb9b88eee2fa78327d0990ee3ad76533ac8d840cf48d8a45931789a7c8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "484df8455e2cb93d907a10809f86739b6b89c44076f27a51f5e374873683f48a"
+        },
+        "nonvacuity": "At ρ=q=1/4 all denominator factors are positive and x₁=16/17. The fixed Lean proof establishes strict determinant positivity in all sizes and the word recurrence yields strict positivity for all words.",
+        "preparer": "site-publication-aba46db7d722361198603395df5a6a73cd1ed680",
+        "reviewer": "site-review-3bh0eCY0ra0ugNpY1LrOBiSuYrMEszPmN6KuzeseGSY",
+        "source_sha256": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac",
+        "target_digest": "7550ee584001e136e6c5f6dca8e5077d3bcd7cd3a63059e57b756d2b477e1ded"
+      },
       "source": {
         "authors": [
           "Leonid Petrov",
@@ -35,7 +59,7 @@
         "revision": "aba46db7d722361198603395df5a6a73cd1ed680",
         "sha256": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7550ee584001e136e6c5f6dca8e5077d3bcd7cd3a63059e57b756d2b477e1ded"
     }
   }
