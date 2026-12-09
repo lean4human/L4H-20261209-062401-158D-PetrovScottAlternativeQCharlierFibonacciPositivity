@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exist real parameters $\\rho,q$ for which the displayed sequences are defined for every integer $k\\ge 1$ and form a Fibonacci-positive specialization.",
+      "id": "existential-specialization",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ ρ q : ℝ, q ≠ 0 ∧\n    (∀ k : ℕ, 1 ≤ k → aqcXDenominator ρ q k ≠ 0 ∧ aqcYDenominator ρ q k ≠ 0) ∧\n    aqcFibonacciPositive (aqcX ρ q) (aqcY ρ q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The formulas use integer powers of $q$. Take $q\\ne 0$ and require both displayed denominators to be nonzero for every $k\\ge 1$.",
+      "id": "displayed-domain",
+      "lean_fragment": "noncomputable def aqcXDenominator (ρ q : ℝ) (k : ℕ) : ℝ :=\n  (1 + ρ * q ^ (2 * (k : ℤ) - 3)) * (1 + ρ * q ^ (2 * (k : ℤ) - 1))\n\nnoncomputable def aqcYDenominator (ρ q : ℝ) (k : ℕ) : ℝ :=\n  (1 + ρ * q ^ (2 * (k : ℤ))) * (1 + ρ * q ^ (2 * (k : ℤ) - 1)) ^ 2 *\n    (1 + ρ * q ^ (2 * (k : ℤ) - 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x_k=\\frac{q^{k-1}(1+\\rho q^{k-2}+\\rho q^{k-1}-\\rho q^{2k-2})}\n{(1+\\rho q^{2k-3})(1+\\rho q^{2k-1})},\\qquad",
+      "id": "x-sequence",
+      "lean_fragment": "noncomputable def aqcX (ρ q : ℝ) (k : ℕ) : ℝ :=\n  q ^ ((k : ℤ) - 1) *\n    (1 + ρ * q ^ ((k : ℤ) - 2) + ρ * q ^ ((k : ℤ) - 1) - ρ * q ^ (2 * (k : ℤ) - 2)) /\n      aqcXDenominator ρ q k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "y_k=\\frac{\\rho q^{3k-2}(1-q^k)(1+\\rho q^{k-1})}\n{(1+\\rho q^{2k})(1+\\rho q^{2k-1})^2(1+\\rho q^{2k-2})}.",
+      "id": "y-sequence",
+      "lean_fragment": "noncomputable def aqcY (ρ q : ℝ) (k : ℕ) : ℝ :=\n  ρ * q ^ (3 * (k : ℤ) - 2) * (1 - q ^ (k : ℤ)) * (1 + ρ * q ^ ((k : ℤ) - 1)) /\n    aqcYDenominator ρ q k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_n(x\\mid y)$ be the $n\\times n$ tridiagonal determinant with diagonal $x_1,\\ldots,x_n$, entries $y_i$ at $(i,i+1)$, and ones on the subdiagonal. Put $A_0=1$.",
+      "id": "determinant-a",
+      "lean_fragment": "noncomputable def aqcDetA (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    if (i : ℕ) = j then x (i + 1)\n    else if (j : ℕ) = i + 1 then y (i + 1)\n    else if (i : ℕ) = j + 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_n(x\\mid y)$ be the $(n+1)\\times(n+1)$ tridiagonal determinant with first diagonal entry $y_1$, entry $x_1y_2$ at $(1,2)$ when $n\\ge 1$, diagonal entries $x_{i+1}$ at $(i,i)$ for $2\\le i\\le n+1$, entries $y_{i+1}$ at $(i,i+1)$ for $2\\le i\\le n$, and ones on the subdiagonal.",
+      "id": "determinant-b",
+      "lean_fragment": "noncomputable def aqcDetB (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin (n + 1) =>\n    if (i : ℕ) = 0 ∧ (j : ℕ) = 0 then y 1\n    else if (i : ℕ) = 0 ∧ (j : ℕ) = 1 then x 1 * y 2\n    else if (i : ℕ) = j then x (i + 2)\n    else if (j : ℕ) = i + 1 then y (i + 2)\n    else if (i : ℕ) = j + 1 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The shift $x+r$ denotes the sequence $(x_{k+r})_{k\\ge1}$, and likewise for $y+r$. Write $|u|$ for the sum of the letters of $u$. For $n\\ge 0$, the recursion is\n$$\ns_{1^n}(x\\mid y)=A_n(x\\mid y),\\qquad\ns_{1^n2u}(x\\mid y)=B_n(x+|u|\\mid y+|u|)\\,s_u(x\\mid y).\n$$",
+      "id": "weight-shift-and-word-recursion",
+      "lean_fragment": "noncomputable def aqcCloneSchurAux (x y : ℕ → ℝ) : ℕ → List ℕ → ℝ\n  | k, [] => aqcDetA x y k\n  | k, 1 :: w => aqcCloneSchurAux x y (k + 1) w\n  | k, _ :: u =>\n    aqcDetB (fun i => x (i + u.sum)) (fun i => y (i + u.sum)) k *\n      aqcCloneSchurAux x y 0 u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fibonacci positivity means that the biserial clone Schur function satisfies $s_w(x\\mid y)>0$ for every finite word $w$ over $\\{1,2\\}$, including the empty word.",
+      "id": "strict-fibonacci-positivity",
+      "lean_fragment": "def aqcFibonacciPositive (x y : ℕ → ℝ) : Prop :=\n  ∀ w : List ℕ, (∀ a ∈ w, a = 1 ∨ a = 2) → 0 < aqcCloneSchurAux x y 0 w",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aba46db7d722361198603395df5a6a73cd1ed680",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks for common parameters for the two displayed sequences such that every biserial clone Schur value is positive. The fixed proof supplies the pair ρ=q=1/4.",
+      "credit": "Leonid Petrov and Jeanne Scott posed Conjecture 6.3 on p. 31 of arXiv:2412.21126v2, dated 14 August 2025. TrureTuring proves the existence statement in result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Petrov and Scott connect Fibonacci-positive specializations to univariate orthogonal polynomials. A positive alternative q-Charlier specialization gives clone coherent measures on the Young–Fibonacci lattice.",
+      "statement": "Show that there exist real parameters $\\rho,q$ for which the displayed sequences are defined for every integer $k\\ge 1$ and form a Fibonacci-positive specialization.\n$$\nx_k=\\frac{q^{k-1}(1+\\rho q^{k-2}+\\rho q^{k-1}-\\rho q^{2k-2})}\n{(1+\\rho q^{2k-3})(1+\\rho q^{2k-1})},\\qquad\ny_k=\\frac{\\rho q^{3k-2}(1-q^k)(1+\\rho q^{k-1})}\n{(1+\\rho q^{2k})(1+\\rho q^{2k-1})^2(1+\\rho q^{2k-2})}.\n$$\nFibonacci positivity means that the biserial clone Schur function satisfies $s_w(x\\mid y)>0$ for every finite word $w$ over $\\{1,2\\}$, including the empty word.",
+      "title": "Petrov and Scott’s Conjecture 6.3 on Fibonacci Positivity of the Alternative q-Charlier Specialization"
+    },
+    "zh": {
+      "contribution": "猜想要求两列数共用一对参数，使每个有限 Fibonacci 词的双序列克隆 Schur 函数值严格为正。固定版本的证明取 ρ=q=1/4。",
+      "credit": "Leonid Petrov 与 Jeanne Scott 在 arXiv:2412.21126v2（2025 年 8 月 14 日）第 31 页提出猜想 6.3。TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 中的 result 证明了该存在命题。",
+      "motivation": "Petrov 与 Scott 将 Fibonacci 正特殊化与单变量正交多项式联系起来。一个备选 q-Charlier 正特殊化可给出 Young–Fibonacci 格上的克隆相干测度。",
+      "statement": "证明存在实参数 $\\rho,q$，使下列数列对每个整数 $k\\ge 1$ 均有定义，并构成 Fibonacci 正的特殊化。\n$$\nx_k=\\frac{q^{k-1}(1+\\rho q^{k-2}+\\rho q^{k-1}-\\rho q^{2k-2})}\n{(1+\\rho q^{2k-3})(1+\\rho q^{2k-1})},\\qquad\ny_k=\\frac{\\rho q^{3k-2}(1-q^k)(1+\\rho q^{k-1})}\n{(1+\\rho q^{2k})(1+\\rho q^{2k-1})^2(1+\\rho q^{2k-2})}.\n$$\nFibonacci 正性指对字母表 $\\{1,2\\}$ 上的每个有限词 $w$（包括空词），双序列克隆 Schur 函数均满足 $s_w(x\\mid y)>0$。",
+      "title": "Petrov 与 Scott 关于备选 q-Charlier 特殊化 Fibonacci 正性的猜想 6.3"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-062401-158D-PetrovScottAlternativeQCharlierFibonacciPositivity",
+  "review_scope": {
+    "boundary_cases": "At k=1 the formulas use q⁻¹. At n=0 the determinant conventions are A₀=1 and B₀=y₁. The empty word has value one, and a tail of weight zero causes no shift.",
+    "correspondence": {
+      "conclusion": "Every finite word in {1,2}, including the empty word, has strictly positive biserial clone Schur value for those same sequences.",
+      "correspondence": "A zero-based matrix row i stands for row i+1 of the display. The accumulator counts the initial ones and the tail sum gives the paper's shift, so each word is assigned the value in Eq. (2.11).",
+      "definitions": "The p. 31 rational formulas are written over ℝ with integer exponents. The two tridiagonal determinants and the list recursion implement the paper's biserial clone Schur evaluation.",
+      "hypotheses": "A single real pair is required to make both sequences defined at every k≥1. Nonzero q and denominators implement ordinary evaluation of the displayed expressions, including q⁻¹ at k=1.",
+      "reviewer": "site-review-3bh0eCY0ra0ugNpY1LrOBiSuYrMEszPmN6KuzeseGSY",
+      "scope": "The target seeks real witnesses to the full existence question posed in Conjecture 6.3. The proof's real witnesses answer the original existence question and the displayed c,t parametrization is auxiliary.",
+      "source_statement": "Leonid Petrov and Jeanne Scott, arXiv:2412.21126v2, Conjecture 6.3 on p. 31. Eq. (2.10), Remark 2.4 and Definition 2.5 are on p. 15 and Definition 4.1 is on p. 21."
+    },
+    "dependencies": "The target uses Mathlib real arithmetic, integer powers and determinants. The independent proof check compiles the adapter and TrureTuring's fixed result against the frozen Target.lean.",
+    "domains": "Parameters and sequence values are real. Sequence indices are positive integers, exponent arithmetic is in ℤ, and finite lists with letters 1 and 2 represent Fibonacci words.",
+    "nonvacuity": "At ρ=q=1/4 all denominator factors are positive and x₁=16/17. The fixed Lean proof establishes strict determinant positivity in all sizes and the word recurrence yields strict positivity for all words.",
+    "preparer": "site-publication-aba46db7d722361198603395df5a6a73cd1ed680",
+    "reviewer": "site-review-3bh0eCY0ra0ugNpY1LrOBiSuYrMEszPmN6KuzeseGSY",
+    "source_sha256": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac",
+    "target_digest": "7550ee584001e136e6c5f6dca8e5077d3bcd7cd3a63059e57b756d2b477e1ded"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Leonid Petrov",
+      "Jeanne Scott"
+    ],
+    "locator": "arXiv:2412.21126v2, p. 31, Conjecture 6.3. The determinants and word recursion are on p. 15, Eq. (2.10) and Definition 2.5. Fibonacci positivity is on p. 21, Definition 4.1.",
+    "path": "README.md",
+    "prior_credit": "Leonid Petrov and Jeanne Scott posed Conjecture 6.3. TrureTuring proves its full existential statement with rho = q = 1/4 in D5.S3.Combinatorics.YoungFibonacci.PetrovScottAltQCharlierPositivity.result, at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "aba46db7d722361198603395df5a6a73cd1ed680",
+    "sha256": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac"
+  },
+  "source_digest": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac",
+  "sources": {
+    "README.md": {
+      "sha256": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.Gershgorin\nimport Mathlib.Topology.Algebra.Ring.Real\n\n/-- Equation (2.10), with sequence indices starting at 1 and the empty determinant equal to 1. -/\nnoncomputable def aqcDetA (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin n =>\n    if (i : ℕ) = j then x (i + 1)\n    else if (j : ℕ) = i + 1 then y (i + 1)\n    else if (i : ℕ) = j + 1 then 1 else 0)\n\n/-- Equation (2.10), with first row beginning with y₁ and x₁y₂. -/\nnoncomputable def aqcDetB (x y : ℕ → ℝ) (n : ℕ) : ℝ :=\n  Matrix.det (Matrix.of fun i j : Fin (n + 1) =>\n    if (i : ℕ) = 0 ∧ (j : ℕ) = 0 then y 1\n    else if (i : ℕ) = 0 ∧ (j : ℕ) = 1 then x 1 * y 2\n    else if (i : ℕ) = j then x (i + 2)\n    else if (j : ℕ) = i + 1 then y (i + 2)\n    else if (i : ℕ) = j + 1 then 1 else 0)\n\n/-- Definition 2.5 with k leading ones already read. The weight of a tail is the sum of its letters. -/\nnoncomputable def aqcCloneSchurAux (x y : ℕ → ℝ) : ℕ → List ℕ → ℝ\n  | k, [] => aqcDetA x y k\n  | k, 1 :: w => aqcCloneSchurAux x y (k + 1) w\n  | k, _ :: u =>\n    aqcDetB (fun i => x (i + u.sum)) (fun i => y (i + u.sum)) k *\n      aqcCloneSchurAux x y 0 u\n\n/-- Definition 4.1. The word predicate includes the empty word. -/\ndef aqcFibonacciPositive (x y : ℕ → ℝ) : Prop :=\n  ∀ w : List ℕ, (∀ a ∈ w, a = 1 ∨ a = 2) → 0 < aqcCloneSchurAux x y 0 w\n\nnoncomputable def aqcXDenominator (ρ q : ℝ) (k : ℕ) : ℝ :=\n  (1 + ρ * q ^ (2 * (k : ℤ) - 3)) * (1 + ρ * q ^ (2 * (k : ℤ) - 1))\n\nnoncomputable def aqcYDenominator (ρ q : ℝ) (k : ℕ) : ℝ :=\n  (1 + ρ * q ^ (2 * (k : ℤ))) * (1 + ρ * q ^ (2 * (k : ℤ) - 1)) ^ 2 *\n    (1 + ρ * q ^ (2 * (k : ℤ) - 2))\n\n/-- The x-sequence displayed in Conjecture 6.3, used at positive indices. -/\nnoncomputable def aqcX (ρ q : ℝ) (k : ℕ) : ℝ :=\n  q ^ ((k : ℤ) - 1) *\n    (1 + ρ * q ^ ((k : ℤ) - 2) + ρ * q ^ ((k : ℤ) - 1) - ρ * q ^ (2 * (k : ℤ) - 2)) /\n      aqcXDenominator ρ q k\n\n/-- The y-sequence displayed in Conjecture 6.3, used at positive indices. -/\nnoncomputable def aqcY (ρ q : ℝ) (k : ℕ) : ℝ :=\n  ρ * q ^ (3 * (k : ℤ) - 2) * (1 - q ^ (k : ℤ)) * (1 + ρ * q ^ ((k : ℤ) - 1)) /\n    aqcYDenominator ρ q k\n\n/-- Petrov and Scott, Conjecture 6.3. The displayed formulas must be defined for every k ≥ 1. -/\ndef wishpool_target_prop : Prop :=\n  ∃ ρ q : ℝ, q ≠ 0 ∧\n    (∀ k : ℕ, 1 ≤ k → aqcXDenominator ρ q k ≠ 0 ∧ aqcYDenominator ρ q k ≠ 0) ∧\n    aqcFibonacciPositive (aqcX ρ q) (aqcY ρ q)\n",
+    "state": "preparing",
+    "target_digest": "7550ee584001e136e6c5f6dca8e5077d3bcd7cd3a63059e57b756d2b477e1ded"
+  },
+  "target_id": "proposition"
+}

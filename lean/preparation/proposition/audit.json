@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least index is k=1 and the empty word is included. The existential pair is shared across all positive indices and all finite words.",
+      "clause": "existential-specialization",
+      "conclusion": "The Lean conjunct aqcFibonacciPositive asserts strict positivity for the entire specialization induced by the chosen pair.",
+      "definitions": "The witness determines the two sequences in the p. 31 display. Definition 4.1 on p. 21 supplies the predicate for the resulting specialization.",
+      "dependencies": "The target uses the two displayed sequence definitions and the positivity predicate. The witness proof is supplied by the pinned TrureTuring declaration and its compiled adapter.",
+      "hypotheses": "The displayed fractions require a common witness for which the expressions are defined at every positive index. The target expresses this using nonzero q and two nonzero denominators.",
+      "nonvacuity": "The pair ρ=q=1/4 is real, lies in the ordinary positive q-parameter range, and yields strict positivity for all words by the independently compiled fixed proof.",
+      "quantifiers": "Conjecture 6.3 on p. 31 asks for one common pair of values of ρ and q. Both existential binders are outside the quantifiers over indices and words.",
+      "scope_and_credit": "Petrov and Scott pose an existence problem in Conjecture 6.3. A real witness gives a full affirmative answer even in the broader complex-specialization setting of Definition 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the x-denominator is (1+ρ/q)(1+ρq), while the y-denominator ends with 1+ρ. The natural index zero is outside the display.",
+      "clause": "displayed-domain",
+      "conclusion": "The two nonzero product conditions make each quotient an ordinary real fraction across the entire stated sequence domain.",
+      "definitions": "Lean forms the exponents 2k−3, 2k−1, 2k and 2k−2 in ℤ. The middle y-factor has multiplicity two, as on p. 31.",
+      "dependencies": "The audit uses real integer powers, the field property that a product is nonzero precisely when its factors are nonzero, and the lead hypothesis on k.",
+      "hypotheses": "The term q^(k−2) and the factor with q^(2k−3) both use q⁻¹ at k=1. Ordinary evaluation of the p. 31 display therefore requires q≠0.",
+      "nonvacuity": "At ρ=q=1/4 every integer power of q is positive. Each denominator factor is positive at every positive index, including 2k−3=−1.",
+      "quantifiers": "Each denominator is required to be nonzero for every integer k≥1, encoded by a natural index and the guard 1 ≤ k.",
+      "scope_and_credit": "These definedness conditions come from evaluating the p. 31 formulas as written. They exclude zero-divisor conventions in Lean's total division operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1, the numerator simplifies to 1+ρ/q and both denominator factors are present in their un-cancelled displayed form.",
+      "clause": "x-sequence",
+      "conclusion": "Division by aqcXDenominator yields the exact displayed x_k, including the factors with exponents 2k−3 and 2k−1.",
+      "definitions": "The prefactor exponent is k−1. The numerator adds the terms with exponents k−2 and k−1 and subtracts the term with exponent 2k−2.",
+      "dependencies": "The x entries feed the diagonal of A and the diagonal and special first-row product of B, using ℝ and signed integer exponents.",
+      "hypotheses": "Integer casts precede subtraction. The target's nonzero denominator and q conditions apply to every occurrence of the displayed x formula.",
+      "nonvacuity": "At ρ=q=1/4, the first entry x₁ is 16/17. It is evaluated by the word consisting of the single letter 1.",
+      "quantifiers": "The paper's x formula defines x_k for each k≥1 at the same real pair ρ,q. The Lean definition takes a natural k and is used at these indices.",
+      "scope_and_credit": "This is the x display in Petrov and Scott's Conjecture 6.3 on p. 31. The auxiliary c_k,t_k below the display are a derived parametrization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the prefactor is ρq, the middle numerator factor is 1−q, and the last denominator factor is 1+ρ.",
+      "clause": "y-sequence",
+      "conclusion": "The definition supplies the y entries of both tridiagonal matrices and the special first diagonal value of B.",
+      "definitions": "The numerator is ρ times q^(3k−2) times (1−q^k) times (1+ρq^(k−1)). The y denominator factors have exponents 2k, 2k−1 and 2k−2, with the middle factor squared.",
+      "dependencies": "Integer exponents give the correct expression at each natural index. The square of the real factor is ordinary natural exponentiation by 2.",
+      "hypotheses": "The guards on q and aqcYDenominator ensure that real Lean division represents the ordinary quotient from p. 31.",
+      "nonvacuity": "At ρ=q=1/4 each factor of the y numerator is strictly positive for k≥1. The word consisting of the letter 2 uses y₁ directly.",
+      "quantifiers": "The paper's y formula defines y_k at every positive integer index, using the same pair chosen for x_k.",
+      "scope_and_credit": "The y display is the second sequence in Petrov and Scott's p. 31 conjecture and belongs to the alternative q-Charlier family named there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The determinant of the empty Fin 0 matrix is 1. For n=1 the sole matrix entry is x₁.",
+      "clause": "determinant-a",
+      "conclusion": "Mathlib's Matrix.det of the given entries is A_n(x|y), the value on a word consisting of n ones in Definition 2.5.",
+      "definitions": "At zero-based i the diagonal is x(i+1) and the superdiagonal is y(i+1). The subdiagonal is one and entries off the three diagonals are zero.",
+      "dependencies": "The correspondence uses Fin indexing, Matrix.of, the matrix determinant over ℝ and the determinant-one convention at dimension zero.",
+      "hypotheses": "The word recursion calls this determinant after reading precisely n leading 1s with empty tail. Every referenced sequence index is at least one.",
+      "nonvacuity": "For n=2 the determinant equals x₁x₂−y₁, exercising both off-diagonal branches of the matrix definition.",
+      "quantifiers": "Equation (2.10) on p. 15 uses an n by n matrix for every nonnegative n. Fin n indexes exactly these n rows and columns.",
+      "scope_and_credit": "Petrov and Scott state the determinant in equation (2.10) and use it for all-ones words in Definition 2.5 on p. 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the determinant is y₁. The first ordinary diagonal entry after y₁ is x₃ and appears at n=1.",
+      "clause": "determinant-b",
+      "conclusion": "The determinant is B_n as used in the second branch of Definition 2.5 with any sequence shift supplied by the caller.",
+      "definitions": "The first diagonal and superdiagonal are y₁ and x₁y₂. Later diagonal and superdiagonal entries in zero-based row i are x(i+2) and y(i+2). The subdiagonal is one.",
+      "dependencies": "Mathlib takes the determinant over ℝ of the matrix indexed by Fin (n+1). Sequence shifts preserve each entry's index offset.",
+      "hypotheses": "The first-row cases have priority in Lean. The entry at column two in one-based indexing occurs only when the dimension is at least two.",
+      "nonvacuity": "At n=1 the determinant is y₁x₃−x₁y₂, exercising the special first-row product and the subdiagonal one.",
+      "quantifiers": "Taking ℓ=n+1 in the second matrix in equation (2.10) gives dimension n+1 for each n≥0, as in Fin (n+1).",
+      "scope_and_credit": "The unusual first row and the later x₃,y₃ start come from Petrov and Scott's second tridiagonal display in equation (2.10).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At empty word the counter is zero and A₀=1. For a terminal 2 the tail is empty, the shift is zero, and the recursive factor is one.",
+      "clause": "weight-shift-and-word-recursion",
+      "conclusion": "The nil and cons branches yield respectively A_n(x|y) and B_n(x+|u||y+|u|) times s_u(x|y), exactly the two cases of equation (2.11).",
+      "definitions": "The auxiliary accumulator counts leading 1s. After a 2, List.sum computes the weight |u| and both determinant arguments use i+|u| before recursion on u with counter zero.",
+      "dependencies": "The correspondence follows by list recursion using the A and B determinants and the sequence shift of equation (2.10) and Remark 2.4.",
+      "hypotheses": "The positivity guard guarantees all letters belong to {1,2}. On a valid word any non-1 head is the paper's 2, and shifts start at a positive index.",
+      "nonvacuity": "For the word 22 the tail has weight two and length one. The recursion gives y₃y₁, exhibiting the use of weight in the shift.",
+      "quantifiers": "Definition 2.5 on p. 15 handles every finite word by its initial run of n≥0 ones and, if present, the first 2 and remaining tail u.",
+      "scope_and_credit": "The biserial clone Schur definition is Petrov and Scott's Definition 2.5, using earlier clone Schur theory of Okada as discussed in §2.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list satisfies the guard vacuously and its value is 1. Both one-letter words are included and evaluate to x₁ and y₁.",
+      "clause": "strict-fibonacci-positivity",
+      "conclusion": "The conclusion is real 0 < s_w for each valid word, which is Fibonacci positivity in Definition 4.1.",
+      "definitions": "The letter guard holds exactly for words over {1,2}. Starting the counter at zero evaluates the full biserial clone Schur function.",
+      "dependencies": "The predicate uses the real order, finite lists and the determinant recursion from Definition 2.5 at initial accumulator zero.",
+      "hypotheses": "All letters of the word must be 1 or 2. There is no bound on the number of letters or their sum and the two sequence arguments are the common specialization.",
+      "nonvacuity": "Strict positivity for the countably many valid words is nontrivial. For example the word 11 requires x₁x₂−y₁>0.",
+      "quantifiers": "Definition 4.1 on p. 21 quantifies over the full Young–Fibonacci word set. The Lean universal quantifier ranges over finite natural lists with the letter guard.",
+      "scope_and_credit": "Definition 4.1 distinguishes strict positivity from nonnegativity. Conjecture 6.3 asks for strict positivity, proved by the pinned TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "484df8455e2cb93d907a10809f86739b6b89c44076f27a51f5e374873683f48a",
+  "repository": "lean4human/L4H-20261209-062401-158D-PetrovScottAlternativeQCharlierFibonacciPositivity",
+  "reviewer_operation": "site-review-3bh0eCY0ra0ugNpY1LrOBiSuYrMEszPmN6KuzeseGSY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The p. 31 display and its introductory sentence in arXiv:2412.21126v2 give one existential claim. The audit accounts for the common parameter pair, the complete signed-exponent formulas for each positive index, and ordinary definedness, including the negative exponent at k=1. Equation (2.10), Remark 2.4 and Definition 2.5 on p. 15 give both finite determinants, the weight shift, and both branches of the recursion. Definition 4.1 on p. 21 requires strict positivity on all words, including the empty word. The real witnesses formalized here answer the conjecture's existence question. The parameters c_k,t_k shown after the conjecture are computed auxiliary values. Section 18 repeats the same conjecture among future directions in this version.",
+  "source_digest": "191cd5bedda7fd50004ee367300868575cb6f278e0f45935f74180a09918eaac",
+  "target_id": "proposition"
+}
